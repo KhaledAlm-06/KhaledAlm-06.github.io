@@ -240,6 +240,44 @@ a {
   color: var(--ink);
 }
 
+.about-lead-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 172px;
+  gap: 24px;
+  align-items: start;
+  margin-bottom: 16px;
+}
+
+.about-lead-grid p:last-child {
+  margin-bottom: 0;
+}
+
+.portrait-frame {
+  margin: 0;
+  padding: 5px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.portrait-crop {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 5px;
+  background: var(--canvas-bg);
+}
+
+.portrait-crop img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: 45% 40%;
+  transform: scale(1.65);
+  transform-origin: 45% 43%;
+}
+
 .about-copy p {
   margin: 0 0 16px;
   color: var(--ink-soft);
@@ -584,6 +622,15 @@ html[data-theme="light"] .showcase-card:hover {
 @media (max-width: 540px) {
   .layout {
     padding: 0 18px;
+  }
+
+  .about-lead-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .portrait-frame {
+    max-width: 200px;
   }
 
   .showcase-card,
