@@ -3,287 +3,348 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Khaled Almasharqah — Software Engineering · Heriot-Watt University</title>
-  <meta name="description" content="Khaled Almasharqah — Third-year Software Engineering student at Heriot-Watt University. Bilingual problem-solver building systems from scratch." />
-  <link rel="icon" type="image/png" href="assets/avatar.png" />
+  <title>Khaled Almasharqah - Software Engineering Student</title>
+  <meta name="description" content="Khaled Almasharqah - Third-year MEng Software Engineering student at Heriot-Watt University. Systems, compilers, graphics, and machine learning projects built from scratch." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%23171614'/%3E%3Crect x='0' y='28' width='32' height='4' fill='%239E2A2B'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Georgia,serif' font-size='18' fill='%23F5F2EB'%3EK%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="ambient-glow glow-crimson" aria-hidden="true"></div>
-  <div class="ambient-glow glow-gold" aria-hidden="true"></div>
-  <div class="grid-backdrop" aria-hidden="true"></div>
-
-  <!-- Top Navigation -->
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a href="#top" class="brand">
-        <img src="assets/avatar.png" alt="Khaled Almasharqah avatar" class="brand-avatar" />
-        <span class="brand-text">Khaled Almasharqah</span>
-      </a>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a href="#top" class="wordmark">Khaled Almasharqah</a>
 
       <nav class="nav-links" aria-label="Primary">
-        <a href="#identity">Identity</a>
-        <a href="#bento">Who I Am</a>
-        <a href="#lab">Live Lab</a>
+        <a href="#systems">Systems</a>
+        <a href="#repositories">Repositories</a>
+        <a href="#background">Background</a>
         <a href="#contact">Contact</a>
       </nav>
 
-      <div class="topbar-right">
-        <button type="button" id="open-cv-btn" class="btn-gold-sm">View CV</button>
+      <div class="masthead-actions">
+        <button type="button" id="open-cv-btn" class="btn-bordered btn-sm">View CV</button>
       </div>
     </div>
   </header>
 
-  <main id="top" class="shell">
-    <!-- AREA 1: HERO WITH DUAL-PERSONA 3D CARD STACK -->
-    <section id="identity" class="hero">
-      <div class="hero-copy">
-        <div class="status-line">
-          <span class="tag-crimson">HERIOT-WATT UNIVERSITY · YEAR 3 SOFTWARE ENGINEERING</span>
-        </div>
-
-        <h1 class="hero-headline">
-          Systems built from zero.<br />
-          <em>Composed</em> when things get loud.
-        </h1>
-
-        <p class="hero-bio">
-          I’m <strong>Khaled Almasharqah</strong>, a third-year Software Engineering student at Heriot-Watt University. Bilingual in English and Arabic, shaped by high-volume customer operations at Vue Cinema, youth mentorship, and building LLMs, compilers, and engines from scratch with no black boxes.
+  <main id="top" class="page-shell">
+    <!-- Hero -->
+    <section class="hero" aria-label="Introduction">
+      <div>
+        <p class="hero-eyebrow">Heriot-Watt University &middot; MEng Software Engineering (Year 3)</p>
+        <h1 class="hero-title">Writing low-level code to see how software really works.</h1>
+        <p class="hero-lead">
+          I am a third-year Software Engineering student graduating in May 2029, looking for a Summer 2027 software engineering internship in Scotland, London, or remotely in the UK. Outside coursework, I build graphics renderers, physics solvers, compilers, and small language models in Python, Java, C, and JavaScript without relying on frameworks to hide the mechanics.
         </p>
 
-        <div class="signal-pills">
-          <span class="signal-pill">EN / العربية Bilingual</span>
-          <span class="signal-pill">Customer Ops &amp; Youth Leadership</span>
-          <span class="signal-pill">Zero-Dependency Systems</span>
+        <div class="fact-ledger">
+          <div class="fact-cell">
+            <span class="fact-label">Degree</span>
+            <span class="fact-value">MEng, Year 3 (2029)</span>
+          </div>
+          <div class="fact-cell">
+            <span class="fact-label">Work Rights</span>
+            <span class="fact-value">Full UK Right to Work</span>
+          </div>
+          <div class="fact-cell">
+            <span class="fact-label">Languages</span>
+            <span class="fact-value">English &amp; Arabic</span>
+          </div>
+          <div class="fact-cell">
+            <span class="fact-label">Open Source</span>
+            <span class="fact-value" id="live-repo-count">6 public repos</span>
+          </div>
         </div>
 
-        <div class="hero-cta">
-          <a href="#contact" class="btn-primary">Get in Touch</a>
-          <button type="button" id="open-cv-hero" class="btn-outline">View / Print CV</button>
-          <a href="https://github.com/KhaledAlm-06" target="_blank" rel="noopener noreferrer" class="btn-link">GitHub · KhaledAlm-06 &nearr;</a>
+        <div class="hero-actions">
+          <a href="#contact" class="btn-solid">Contact me</a>
+          <button type="button" id="open-cv-hero" class="btn-bordered">Read / Print CV</button>
+          <a href="https://github.com/KhaledAlm-06" target="_blank" rel="noopener noreferrer" class="btn-quiet">github.com/KhaledAlm-06 &nearr;</a>
         </div>
       </div>
 
-      <!-- Interactive 3D Dual-Persona Stack -->
-      <div class="hero-visual">
-        <div class="persona-bar">
-          <button type="button" class="persona-btn active" data-persona="suit">01 // ON THE CLOCK · SUIT</button>
-          <button type="button" class="persona-btn" data-persona="helmet">02 // OFF THE CLOCK · VISOR</button>
+      <figure class="hero-figure">
+        <div class="hero-photo-frame">
+          <img src="assets/helmet.jpg" alt="Khaled Almasharqah wearing a helmet visor and red-and-white keffiyeh" />
         </div>
-
-        <div class="card-stage" id="card-stage" title="Move cursor to tilt · Click to swap photos">
-          <div class="photo-card card-back" id="card-back">
-            <img id="img-back" src="assets/helmet.jpg" alt="Khaled wearing black helmet and red-and-white keffiyeh" />
-            <div class="card-caption">
-              <span class="mono-cap">02 // OFF THE CLOCK</span>
-              <strong>Precision &amp; Grit</strong>
-            </div>
-          </div>
-
-          <div class="photo-card card-front" id="card-front">
-            <img id="img-front" src="assets/suit.jpg" alt="Khaled in dark suit" />
-            <div class="specular-sheen" id="specular-sheen" aria-hidden="true"></div>
-
-            <div class="card-overlay-top">
-              <span class="kernel-badge" id="front-top-badge">DUAL PERSONA · CLICK TO SWAP</span>
-              <span class="tilt-readout" id="tilt-readout">N·L 0.94</span>
-            </div>
-
-            <div class="card-caption">
-              <span class="mono-cap" id="front-cap-kicker">01 // ON THE CLOCK</span>
-              <strong id="front-cap-title">Software Engineering · Year 3</strong>
-            </div>
-          </div>
-        </div>
-      </div>
+        <figcaption>
+          <span>Khaled Almasharqah</span>
+          <span>Edinburgh / West Lothian</span>
+        </figcaption>
+      </figure>
     </section>
 
-    <!-- AREA 2: VISUAL BENTO GRID POWERED BY CUSTOM VIRTUAL DOM + REDUX STORE -->
-    <section id="bento" class="section-block">
-      <div class="section-head">
+    <!-- Section 1: Playable Systems Workbench -->
+    <section id="systems" class="band">
+      <div class="band-header">
         <div>
-          <span class="kicker">02 // WHO I AM IN FOUR FRAMES</span>
-          <h2>Beyond the syntax.</h2>
-        </div>
-
-        <div class="bento-filters" id="bento-filters">
-          <button type="button" class="pill-filter active" data-bento="all">All</button>
-          <button type="button" class="pill-filter" data-bento="edu">Heriot-Watt</button>
-          <button type="button" class="pill-filter" data-bento="work">Work &amp; Leadership</button>
+          <span class="section-kicker">Interactive Code</span>
+          <h2 class="section-heading">Working demos from the codebase</h2>
+          <p class="section-intro">
+            Two small browser engines run live below without third-party graphics or physics libraries, followed by step-by-step walkthroughs of the attention and compiler projects.
+          </p>
         </div>
       </div>
 
-      <!-- VDOM + Redux Reactive Mount Point -->
-      <div id="vdom-bento-root"></div>
+      <!-- Demo 01: 3D Rasterizer -->
+      <div class="workbench-row">
+        <div class="workbench-visual">
+          <div class="canvas-frame">
+            <canvas id="canvas-3d" width="560" height="320"></canvas>
+          </div>
+          <div class="canvas-caption">
+            <span class="canvas-meta" id="hud-3d">Drag to rotate &middot; Gouraud mode</span>
+            <div class="control-strip">
+              <button type="button" class="ctrl-btn active" data-render="gouraud">Shaded</button>
+              <button type="button" class="ctrl-btn" data-render="wire">Wireframe</button>
+              <button type="button" class="ctrl-btn" data-render="normal">Normals</button>
+            </div>
+          </div>
+        </div>
 
-      <!-- Live Telemetry Bar from Custom MiniVDOM & Redux Store -->
-      <div id="vdom-telemetry-root"></div>
+        <div class="workbench-copy">
+          <span class="workbench-index">Demo 01 &middot; 3D Software Rasterizer</span>
+          <h3>Perspective projection without WebGL</h3>
+          <p>
+            Every frame transforms the vertices of an icosahedron manually, drops back-facing polygons using face cross-products, sorts remaining triangles by view-space depth, and shades each face on a plain 2D canvas.
+          </p>
+          <ul class="spec-list">
+            <li><strong>Math:</strong> 3D yaw/pitch rotation matrices and perspective divide</li>
+            <li><strong>Visibility:</strong> Painter&rsquo;s sort combined with backface culling</li>
+            <li><strong>Stack:</strong> Vanilla JavaScript and HTML5 2D Canvas</li>
+          </ul>
+          <a href="https://github.com/KhaledAlm-06/3d-raytracer-and-rasterizer-js" target="_blank" rel="noopener noreferrer" class="text-link">Inspect 3d-raytracer-and-rasterizer-js &nearr;</a>
+        </div>
+      </div>
+
+      <!-- Demo 02: 2D Rigid-Body Physics -->
+      <div class="workbench-row reverse">
+        <div class="workbench-visual">
+          <div class="canvas-frame">
+            <canvas id="canvas-physics" width="560" height="320"></canvas>
+          </div>
+          <div class="canvas-caption">
+            <span class="canvas-meta" id="hud-physics">Click inside the canvas to spawn a body</span>
+            <div class="control-strip">
+              <button type="button" class="ctrl-btn active" id="phys-gravity">Gravity: On</button>
+              <button type="button" class="ctrl-btn" id="phys-impulse">Apply impulse</button>
+              <button type="button" class="ctrl-btn" id="phys-reset">Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="workbench-copy">
+          <span class="workbench-index">Demo 02 &middot; 2D Collision &amp; Pendulum Solver</span>
+          <h3>Impulse-based physics at 60 Hz</h3>
+          <p>
+            Circles collide with positional overlap correction and impulse resolution along contact normals, while the suspended mass runs five constraint relaxation passes per step to hold a fixed tether length.
+          </p>
+          <ul class="spec-list">
+            <li><strong>Integration:</strong> Semi-implicit Euler step with linear damping</li>
+            <li><strong>Collisions:</strong> Pairwise circle restitution and wall bounce</li>
+            <li><strong>Constraints:</strong> Iterative distance constraint on the tether</li>
+          </ul>
+          <a href="https://github.com/KhaledAlm-06/2d-rigid-body-physics-engine-js" target="_blank" rel="noopener noreferrer" class="text-link">Inspect 2d-rigid-body-physics-engine-js &nearr;</a>
+        </div>
+      </div>
+
+      <!-- Demo 03: Honest Attention & Compiler Walkthrough -->
+      <div class="walkthrough-band">
+        <div class="walkthrough-copy">
+          <span class="workbench-index">Walkthrough 03 &middot; Attention &amp; Bytecode</span>
+          <h3>How the Python LLM and Java compiler behave</h3>
+          <p>
+            Unlike the two canvas demos above, my GPT-2 trainer and JVM compiler run offline rather than inside the browser. Use this panel to step through two small, illustrative traces showing what those programs compute.
+          </p>
+          <p class="walkthrough-note" id="walkthrough-note">
+            Showing an illustrative causal-mask attention example (future tokens strictly masked to 0).
+          </p>
+          <a id="engine3-repo-link" href="https://github.com/KhaledAlm-06/gpt-llm-from-scratch-python" target="_blank" rel="noopener noreferrer" class="text-link">Inspect gpt-llm-from-scratch-python &nearr;</a>
+        </div>
+
+        <div class="walkthrough-panel">
+          <div class="walkthrough-top">
+            <span class="canvas-meta" id="walkthrough-mode-label">Illustrative Trace</span>
+            <div class="control-strip">
+              <button type="button" class="ctrl-btn active" data-inspector="attention">Causal attention</button>
+              <button type="button" class="ctrl-btn" data-inspector="jvm">JVM fact(6) trace</button>
+            </div>
+          </div>
+          <div id="walkthrough-box"></div>
+        </div>
+      </div>
     </section>
 
-    <!-- AREA 3: LIVE INTERACTIVE LAB (3 PLAYABLE ENGINES) -->
-    <section id="lab" class="section-block">
-      <div class="section-head">
+    <!-- Section 2: Open-Source Repositories -->
+    <section id="repositories" class="band">
+      <div class="band-header">
         <div>
-          <span class="kicker">03 // PLAYABLE SYSTEMS LAB</span>
-          <h2>Don’t read about my code — <em>poke it.</em></h2>
+          <span class="section-kicker">Open Source</span>
+          <h2 class="section-heading">Public repositories</h2>
+          <p class="section-intro">
+            Standalone implementations with unit tests and minimal or zero external dependencies. Filter by language below.
+          </p>
         </div>
-        <button type="button" id="open-repos-btn" class="btn-outline btn-sm">Open-Source Repos (5) &nearr;</button>
+
+        <div class="repo-filter-bar" id="repos-filter-bar"></div>
       </div>
 
-      <div class="lab-trio">
-        <!-- Interactive Canvas 1: 3D Software Renderer -->
-        <article class="engine-card">
-          <div class="engine-head">
-            <div>
-              <span class="engine-num">ENGINE 01 · 3D GRAPHICS</span>
-              <h3>Software Rasterizer</h3>
+      <div class="repo-table" id="repos-list"></div>
+    </section>
+
+    <!-- Section 3: Background & Ledger -->
+    <section id="background" class="band">
+      <div class="background-grid">
+        <div class="background-prose">
+          <span class="section-kicker">Background</span>
+          <h2 class="section-heading">University, shifts, and mentoring</h2>
+          <p>
+            At Heriot-Watt University, coursework centres on C99 memory management, data structures and algorithms, software design and validation, and relational databases. In third year, I am working in a university Scrum team on a transport and route-booking web application using PHP, JavaScript, SQL, and OpenStreetMap.
+          </p>
+          <p>
+            Outside university, working front-of-house at Vue Cinema and Pepe&rsquo;s Grill taught me how to keep queues moving, fix till and ticket-kiosk faults on the spot, and deal with frustrated customers calmly. Earlier mentoring and bilingual teaching work trained me to explain technical ideas clearly across different ages and languages.
+          </p>
+        </div>
+
+        <div class="ledger">
+          <div class="ledger-group">
+            <h3 class="ledger-group-title">Education</h3>
+            <div class="ledger-row">
+              <span class="ledger-date">2024 &ndash; 2029</span>
+              <div class="ledger-main">
+                <strong>MEng Software Engineering (Year 3)</strong>
+                <span>Heriot-Watt University &middot; Predicted First-Class</span>
+                <p>Modules: C99 Systems Programming, Data Structures &amp; Algorithms, Software Design &amp; Validation, Relational Databases.</p>
+              </div>
             </div>
-            <a href="https://github.com/KhaledAlm-06/3d-raytracer-and-rasterizer-js" target="_blank" rel="noopener noreferrer" class="mini-link">Repo &nearr;</a>
-          </div>
-
-          <div class="canvas-wrap">
-            <canvas id="canvas-3d" width="380" height="240"></canvas>
-            <span class="canvas-hud" id="hud-3d">DRAG TO ORBIT</span>
-          </div>
-
-          <div class="engine-controls">
-            <button type="button" class="ctrl-btn active" data-render="gouraud">Gouraud</button>
-            <button type="button" class="ctrl-btn" data-render="wire">Wireframe</button>
-            <button type="button" class="ctrl-btn" data-render="normal">Normals</button>
-          </div>
-          <p class="engine-note">4×4 projection matrices, backface culling &amp; Z-sorted shading with zero WebGL.</p>
-        </article>
-
-        <!-- Interactive Canvas 2: 2D Rigid-Body Physics -->
-        <article class="engine-card">
-          <div class="engine-head">
-            <div>
-              <span class="engine-num">ENGINE 02 · PHYSICS</span>
-              <h3>2D Rigid-Body Physics</h3>
+            <div class="ledger-row">
+              <span class="ledger-date">2022 &ndash; 2024</span>
+              <div class="ledger-main">
+                <strong>Highers &amp; Advanced Highers</strong>
+                <span>Secondary Qualifications</span>
+                <p>Advanced Higher Computing, Higher Mathematics, Higher English, Higher Equivalent Arabic.</p>
+              </div>
             </div>
-            <a href="https://github.com/KhaledAlm-06/2d-rigid-body-physics-engine-js" target="_blank" rel="noopener noreferrer" class="mini-link">Repo &nearr;</a>
           </div>
 
-          <div class="canvas-wrap">
-            <canvas id="canvas-physics" width="380" height="240"></canvas>
-            <span class="canvas-hud" id="hud-physics">CLICK TO SPAWN</span>
-          </div>
-
-          <div class="engine-controls">
-            <button type="button" class="ctrl-btn active" id="phys-gravity">Gravity: ON</button>
-            <button type="button" class="ctrl-btn" id="phys-impulse">Pulse</button>
-            <button type="button" class="ctrl-btn" id="phys-reset">Reset</button>
-          </div>
-          <p class="engine-note">Impulse restitution solver, velocity vectors &amp; iterative Verlet pendulum constraints.</p>
-        </article>
-
-        <!-- Interactive Widget 3: GPT-2 Attention & JVM 0xCAFEBABE -->
-        <article class="engine-card">
-          <div class="engine-head">
-            <div>
-              <span class="engine-num">ENGINE 03 · AI &amp; COMPILERS</span>
-              <h3>Attention &amp; Bytecode</h3>
+          <div class="ledger-group">
+            <h3 class="ledger-group-title">Work Experience</h3>
+            <div class="ledger-row">
+              <span class="ledger-date">Oct 2024 &ndash; Aug 2025</span>
+              <div class="ledger-main">
+                <strong>Customer Assistant</strong>
+                <span>Vue Cinema</span>
+                <p>Managed peak foyer queues during sold-out screenings, ran tills, kiosks, and ticket scanners, fixed basic hardware faults on shift, and handled booking issues directly.</p>
+              </div>
             </div>
-            <a id="engine3-repo-link" href="https://github.com/KhaledAlm-06/gpt-llm-from-scratch-python" target="_blank" rel="noopener noreferrer" class="mini-link">GPT-2 Repo &nearr;</a>
+            <div class="ledger-row">
+              <span class="ledger-date">Aug 2024 &ndash; Nov 2024</span>
+              <div class="ledger-main">
+                <strong>Front of House</strong>
+                <span>Pepe&rsquo;s Grill</span>
+                <p>Worked lunch and evening counter shifts, coordinated orders with the kitchen during busy periods, and helped new starters learn the till workflow.</p>
+              </div>
+            </div>
           </div>
 
-          <div class="inspector-box" id="inspector-box"></div>
-
-          <div class="engine-controls">
-            <button type="button" class="ctrl-btn active" data-inspector="attention">GPT-2 Attention</button>
-            <button type="button" class="ctrl-btn" data-inspector="jvm">JVM 0xCAFEBABE</button>
+          <div class="ledger-group">
+            <h3 class="ledger-group-title">Volunteering</h3>
+            <div class="ledger-row">
+              <span class="ledger-date">Aug 2023 &ndash; May 2024</span>
+              <div class="ledger-main">
+                <strong>Youth Mentor &amp; Scout Leader</strong>
+                <span>Ages 13&ndash;17</span>
+                <p>Organised weekly workshops and outdoor team challenges, making sure quieter members had room to take part.</p>
+              </div>
+            </div>
+            <div class="ledger-row">
+              <span class="ledger-date">Sep 2021 &ndash; Jul 2024</span>
+              <div class="ledger-main">
+                <strong>Arabic &amp; English Teaching Assistant</strong>
+                <span>Bilingual Classroom Support</span>
+                <p>Supported teachers across Arabic and English lessons and helped track student progress across the term.</p>
+              </div>
+            </div>
           </div>
-          <p class="engine-note">Inspect causal self-attention weights or step through compiled <code>fact(6)=720</code> opcodes.</p>
-        </article>
+        </div>
       </div>
     </section>
 
-    <!-- AREA 4: SLEEK CONTACT STRIP -->
-    <section id="contact" class="contact-strip">
-      <div class="contact-lead">
-        <span class="kicker">04 // LET’S TALK</span>
-        <h2>Open for 2027 SWE Internships &amp; Placements.</h2>
+    <!-- Section 4: Contact -->
+    <section id="contact" class="contact-band">
+      <div>
+        <span class="section-kicker">Contact</span>
+        <h2 class="section-heading">Open for Summer 2027 internships</h2>
+        <p class="section-intro">
+          Looking for Software Engineering, Systems, or Web Engineering summer placements in Edinburgh, West Lothian, Glasgow, London, or UK remote. Full UK right to work with no sponsorship required.
+        </p>
       </div>
 
-      <div class="contact-cards">
-        <button type="button" class="contact-chip copy-trigger" data-copy="almasharqahkhaled@gmail.com">
-          <span class="chip-k">EMAIL</span>
-          <span class="chip-v">almasharqahkhaled@gmail.com</span>
-          <span class="chip-act">COPY</span>
+      <div class="contact-list">
+        <button type="button" class="contact-row copy-trigger" data-copy="almasharqahkhaled@gmail.com">
+          <span class="contact-key">Email</span>
+          <span class="contact-val">almasharqahkhaled@gmail.com</span>
+          <span class="contact-act">Copy</span>
         </button>
-        <button type="button" class="contact-chip copy-trigger" data-copy="+447878873206">
-          <span class="chip-k">PHONE</span>
-          <span class="chip-v">+44 7878 873206</span>
-          <span class="chip-act">COPY</span>
+
+        <button type="button" class="contact-row copy-trigger" data-copy="+447878873206">
+          <span class="contact-key">Phone</span>
+          <span class="contact-val">+44 7878 873206</span>
+          <span class="contact-act">Copy</span>
         </button>
-        <a class="contact-chip" href="https://github.com/KhaledAlm-06" target="_blank" rel="noopener noreferrer">
-          <span class="chip-k">GITHUB</span>
-          <span class="chip-v">github.com/KhaledAlm-06</span>
-          <span class="chip-act">&nearr;</span>
+
+        <a class="contact-row" href="https://github.com/KhaledAlm-06" target="_blank" rel="noopener noreferrer">
+          <span class="contact-key">GitHub</span>
+          <span class="contact-val">github.com/KhaledAlm-06</span>
+          <span class="contact-act">Open &nearr;</span>
         </a>
-        <button type="button" class="contact-chip" id="open-cv-footer">
-          <span class="chip-k">CURRICULUM VITAE</span>
-          <span class="chip-v">Software Engineering CV</span>
-          <span class="chip-act">OPEN</span>
+
+        <button type="button" class="contact-row" id="open-cv-footer">
+          <span class="contact-key">CV</span>
+          <span class="contact-val">Software Engineering CV (A4 PDF)</span>
+          <span class="contact-act">Preview</span>
         </button>
       </div>
     </section>
   </main>
 
-  <footer class="footer-bar">
-    <span>Khaled Almasharqah · Heriot-Watt University</span>
-    <span class="mono-foot">Powered by custom MiniVDOM, Redux Store, 3D Rasterizer &amp; 2D Physics</span>
+  <footer class="colophon">
+    <span>Khaled Almasharqah &middot; Heriot-Watt University</span>
+    <span class="colophon-mono">Static HTML, CSS, and JavaScript &middot; Edinburgh / London</span>
   </footer>
 
-  <!-- 26 Flagship Repos Drawer Modal -->
-  <div id="repos-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="repos-title" hidden>
-    <div class="modal-card dark-modal">
-      <div class="modal-head">
-        <div>
-          <span class="kicker">OPEN-SOURCE ARCHIVE · ZERO-DEPENDENCY SYSTEMS</span>
-          <h3 id="repos-title">From-Scratch Systems &amp; AI Builds</h3>
-        </div>
-        <button type="button" id="close-repos-btn" class="btn-outline btn-sm">Close</button>
-      </div>
-      <div class="repos-filter-bar" id="repos-filter-bar"></div>
-      <div class="repos-grid" id="repos-grid"></div>
-    </div>
-  </div>
-
-  <!-- Clean Human-Typeset UK Software Engineering CV Modal -->
-  <div id="cv-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cv-title" hidden>
-    <div class="modal-card cv-paper">
+  <!-- CV Preview Modal -->
+  <div id="cv-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="cv-modal-title" hidden>
+    <div class="modal-card">
       <div class="cv-toolbar no-print">
-        <span id="cv-title" class="kicker" style="color:#3f3f46; margin:0;">KHALED ALMASHARQAH &middot; CURRICULUM VITAE</span>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <a href="cv.html" target="_blank" rel="noopener noreferrer" class="btn-outline btn-sm" style="background:#ffffff; color:#18181b; border-color:#d4d4d8;">Standalone Page &nearr;</a>
-          <a href="Khaled_Almasharqah_CV.pdf" download class="btn-outline btn-sm" style="background:#ffffff; color:#18181b; border-color:#d4d4d8;">Download PDF</a>
-          <button type="button" id="print-cv-btn" class="btn-primary btn-sm">Print / Save PDF</button>
-          <button type="button" id="close-cv-btn" class="btn-outline btn-sm" style="background:#ffffff; color:#18181b; border-color:#d4d4d8;">Close</button>
+        <span id="cv-modal-title" class="cv-toolbar-label">Khaled Almasharqah &middot; Curriculum Vitae</span>
+        <div class="cv-toolbar-actions">
+          <a href="cv.html" target="_blank" rel="noopener noreferrer" class="btn-bordered btn-sm">Standalone Page &nearr;</a>
+          <a href="Khaled_Almasharqah_CV.pdf" download class="btn-bordered btn-sm">Download PDF</a>
+          <button type="button" id="print-cv-btn" class="btn-solid btn-sm">Print / Save PDF</button>
+          <button type="button" id="close-cv-btn" class="btn-bordered btn-sm">Close</button>
         </div>
       </div>
 
       <article class="cv-sheet">
         <header class="cv-header">
-          <div class="cv-header-info">
+          <div class="cv-header-top">
             <h1>Khaled Almasharqah</h1>
-            <p class="cv-subtitle">Software Engineering Student (3rd Year) &mdash; Heriot-Watt University</p>
             <div class="cv-contact-line">
               <span>+44 7878 873206</span><span class="cv-sep">&middot;</span>
               <a href="mailto:almasharqahkhaled@gmail.com">almasharqahkhaled@gmail.com</a><span class="cv-sep">&middot;</span>
               <a href="https://khaledalm-06.github.io/" target="_blank" rel="noopener noreferrer">khaledalm-06.github.io</a>
             </div>
           </div>
-          <img class="cv-portrait" src="assets/cv-portrait.jpg" alt="Khaled Almasharqah portrait" />
+          <p class="cv-subtitle">MEng Software Engineering (3rd Year, Predicted First-Class) &middot; Heriot-Watt University &middot; Full UK Right to Work</p>
         </header>
 
         <section class="cv-section">
           <h2>Profile</h2>
           <p class="cv-profile">
-            Third-year Software Engineering student at Heriot-Watt University. I enjoy figuring out how things work under the hood, whether that means writing a compiler in Java, building a physics engine in JavaScript, or fixing a jammed ticket kiosk during a busy shift at Vue. Fluent in English and Arabic, calm when things get busy, and looking for a 2027 software engineering internship or placement.
+            Third-year Software Engineering student at Heriot-Watt University (graduating May 2029, returning to study in autumn 2027). I enjoy learning how systems work underneath high-level abstractions, whether writing a Java bytecode compiler, implementing a 2D physics solver in JavaScript, or troubleshooting hardware and customer issues during busy cinema shifts. Bilingual in English and Arabic, seeking a paid Summer 2027 software engineering internship.
           </p>
         </section>
 
@@ -291,7 +352,7 @@
           <h2>Education</h2>
           <div class="cv-entry">
             <div class="cv-row">
-              <span><span class="cv-role">Heriot-Watt University</span> <span class="cv-org">&mdash; MEng Software Engineering (3rd Year)</span></span>
+              <span><span class="cv-role">Heriot-Watt University</span> <span class="cv-org">(MEng Software Engineering, 3rd Year, Predicted First-Class)</span></span>
               <span class="cv-date">2024 &ndash; 2029</span>
             </div>
             <p class="cv-note">Modules: C99 Systems Programming, Data Structures &amp; Algorithms, Software Design &amp; Validation, Relational Databases.</p>
@@ -306,40 +367,41 @@
         </section>
 
         <section class="cv-section">
-          <h2>Skills</h2>
+          <h2>Technical Skills</h2>
           <div class="cv-lines">
-            <div><strong>Programming &amp; Tech:</strong> Python, Java, C (C99), JavaScript, SQL, PHP, HTML/CSS, Git, Linux</div>
-            <div><strong>Day-to-Day Strengths:</strong> Calm under pressure, troubleshooting hardware &amp; tills, team leadership, bilingual (English &amp; Arabic)</div>
+            <div><strong>Languages:</strong> Python, Java, C (C99), JavaScript, SQL, PHP, HTML/CSS</div>
+            <div><strong>Tools &amp; Fundamentals:</strong> Git, Linux, OOP, Data Structures &amp; Algorithms, Relational Databases, Unit Testing</div>
+            <div><strong>Spoken Languages:</strong> English (Fluent) &middot; Arabic (Fluent)</div>
           </div>
         </section>
 
         <section class="cv-section">
-          <h2>Projects</h2>
+          <h2>Selected Projects</h2>
           <div class="cv-entry">
             <div class="cv-row">
-              <span><span class="cv-role">Transport &amp; Route-Booking Web App (3rd Year Group Project)</span> <span class="cv-org">&mdash; PHP, JavaScript, SQL, OpenStreetMap</span></span>
+              <span><span class="cv-role">Transport &amp; Route-Booking Web App (3rd Year Group Project)</span> <span class="cv-org">&middot; PHP, JavaScript, SQL, OpenStreetMap</span></span>
             </div>
             <ul class="cv-bullets">
-              <li>Worked in a university Scrum team to build a route-planning and ticket-booking site using OpenStreetMap and a SQL database.</li>
-              <li>Built backend fare logic, map routing integration, and tested booking flows across weekly sprints.</li>
+              <li>Built a route-planning and ticket-booking site inside a university Scrum team backed by OpenStreetMap and a relational database.</li>
+              <li>Implemented backend fare logic, map routing integration, and weekly end-to-end tests across booking flows.</li>
             </ul>
           </div>
           <div class="cv-entry">
             <div class="cv-row">
-              <span><span class="cv-role">3D Renderer &amp; 2D Physics Engine</span> <span class="cv-org">&mdash; JavaScript, HTML5 Canvas</span></span>
+              <span><span class="cv-role">3D Software Rasterizer &amp; 2D Physics Engine</span> <span class="cv-org">&middot; JavaScript, HTML5 Canvas</span></span>
             </div>
             <ul class="cv-bullets">
-              <li>Built a 3D software renderer and a 2D collision/physics engine from scratch on an HTML canvas without external libraries.</li>
-              <li>Used the same custom state and DOM code to build my personal portfolio site.</li>
+              <li>Implemented perspective projection, backface culling, depth sorting, and impulse-based rigid-body collision from scratch without WebGL or external libraries.</li>
+              <li>Published standalone unit-tested interactive demos live on my personal portfolio site.</li>
             </ul>
           </div>
           <div class="cv-entry">
             <div class="cv-row">
-              <span><span class="cv-role">Small Language Model &amp; Java Bytecode Compiler</span> <span class="cv-org">&mdash; Python, Java</span></span>
+              <span><span class="cv-role">Language Models &amp; JVM Bytecode Compiler</span> <span class="cv-org">&middot; Python, Java</span></span>
             </div>
             <ul class="cv-bullets">
-              <li>Wrote a small GPT-style language model and autograd engine in plain Python to learn how transformers train from scratch.</li>
-              <li>Built a compiler in Java that turns a simple custom language into runnable JVM <code>.class</code> bytecode.</li>
+              <li>Built a GPT-2 style transformer with custom BPE tokeniser and autograd engine, plus a GRPO reasoning prototype in Python.</li>
+              <li>Wrote a Java compiler that parses a typed subset of custom source code and emits valid JVM <code>.class</code> bytecode directly.</li>
             </ul>
           </div>
         </section>
@@ -348,36 +410,34 @@
           <h2>Work Experience</h2>
           <div class="cv-entry">
             <div class="cv-row">
-              <span><span class="cv-role">Customer Assistant</span> <span class="cv-org">&mdash; Vue Cinema</span></span>
+              <span><span class="cv-role">Customer Assistant</span> <span class="cv-org">&middot; Vue Cinema</span></span>
               <span class="cv-date">Oct 2024 &ndash; Aug 2025</span>
             </div>
             <ul class="cv-bullets">
-              <li>Kept service moving smoothly during sold-out screenings and school holidays when queues stretched across the foyer.</li>
-              <li>Handled cash and card payments across tills, kiosks, and scanners, and fixed basic kiosk and scanner faults on the spot.</li>
-              <li>Resolved customer booking and seating issues calmly and directly without needing to escalate.</li>
+              <li>Kept foyer queues moving during sold-out screenings and school holidays across tills, kiosks, and ticket scanners.</li>
+              <li>Diagnosed and cleared common ticket kiosk and scanner faults on the spot while resolving customer booking issues calmly.</li>
             </ul>
           </div>
           <div class="cv-entry">
             <div class="cv-row">
-              <span><span class="cv-role">Front of House</span> <span class="cv-org">&mdash; Pepe&rsquo;s Grill</span></span>
+              <span><span class="cv-role">Front of House</span> <span class="cv-org">&middot; Pepe&rsquo;s Grill</span></span>
               <span class="cv-date">Aug 2024 &ndash; Nov 2024</span>
             </div>
             <ul class="cv-bullets">
-              <li>Worked busy lunch and evening shifts on the counter and till, coordinating with the kitchen so orders went out quickly.</li>
-              <li>Stepped in wherever needed during peak rushes and helped new staff get comfortable on the till.</li>
+              <li>Worked busy lunch and evening counter shifts, coordinating order flow with the kitchen and training new staff on the till.</li>
             </ul>
           </div>
         </section>
 
         <section class="cv-section">
-          <h2>Volunteering &amp; Leadership</h2>
+          <h2>Volunteering &amp; Qualifications</h2>
           <div class="cv-entry">
             <div class="cv-row">
               <span><span class="cv-role">Youth Mentor &amp; Scout Leader</span></span>
               <span class="cv-date">Aug 2023 &ndash; May 2024</span>
             </div>
             <ul class="cv-bullets">
-              <li>Ran weekly workshops and outdoor group challenges for 13&ndash;17-year-olds, helping quieter members get involved and build confidence.</li>
+              <li>Ran weekly workshops and outdoor team challenges for 13&ndash;17-year-olds, helping quieter members take part and build confidence.</li>
             </ul>
           </div>
           <div class="cv-entry">
@@ -389,13 +449,8 @@
               <li>Supported teachers in bilingual Arabic and English lessons and helped track student progress across the term.</li>
             </ul>
           </div>
-        </section>
-
-        <section class="cv-section">
-          <h2>Certifications &amp; Qualifications</h2>
-          <div class="cv-lines">
-            <div><strong>Qualifications:</strong> 3rd Year Software Engineering &middot; Advanced Higher Computing &middot; First Aid Certified</div>
-            <div><strong>Languages:</strong> English (Fluent) &middot; Arabic (Fluent)</div>
+          <div class="cv-lines" style="margin-top: 5px;">
+            <div><strong>Qualifications:</strong> 3rd Year Software Engineering (First-Class track) &middot; Advanced Higher Computing &middot; First Aid Certified</div>
           </div>
         </section>
       </article>
