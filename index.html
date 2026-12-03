@@ -3,95 +3,243 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Khaled Almasharqah</title>
-  <meta name="description" content="Khaled Almasharqah, third-year MEng Software Engineering student at Heriot-Watt University." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23171717'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='system-ui,sans-serif' font-size='17' font-weight='600' fill='%23ffffff'%3EK%3C/text%3E%3C/svg%3E" />
+  <title>Khaled Almasharqah - Software Engineering</title>
+  <meta name="description" content="Khaled Almasharqah, third-year MEng Software Engineering student at Heriot-Watt University. Systems, graphics, compilers, and language models built from scratch." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230F172A'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='system-ui,sans-serif' font-size='17' font-weight='700' fill='%235EEAD4'%3EK%3C/text%3E%3C/svg%3E" />
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var q = params.get("theme");
+        var saved = localStorage.getItem("theme");
+        if (q === "light" || (!q && saved === "light")) {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      } catch (e) {}
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261203b" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261203c" />
 </head>
 <body>
-  <main class="wrap">
-    <header class="site-head">
-      <div>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-top">
         <h1>Khaled Almasharqah</h1>
-        <p class="site-sub">Software Engineering, Heriot-Watt University</p>
+        <p class="sidebar-role">MEng Software Engineering</p>
+        <p class="sidebar-uni">Heriot-Watt University &middot; Year 3</p>
+        <p class="sidebar-bio">
+          Building compilers, renderers, physics solvers, and small language models from scratch to see how software works underneath.
+        </p>
+
+        <nav class="rail-nav" aria-label="In-page navigation">
+          <a href="#about" class="rail-link active" data-section="about">
+            <span class="nav-line"></span><span>About</span>
+          </a>
+          <a href="#demos" class="rail-link" data-section="demos">
+            <span class="nav-line"></span><span>Live Demos</span>
+          </a>
+          <a href="#projects" class="rail-link" data-section="projects">
+            <span class="nav-line"></span><span>Projects</span>
+          </a>
+          <a href="#experience" class="rail-link" data-section="experience">
+            <span class="nav-line"></span><span>Experience</span>
+          </a>
+        </nav>
       </div>
-      <nav class="top-nav" aria-label="Links">
-        <a href="cv.html">CV</a>
-        <a href="https://github.com/KhaledAlm-06" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="mailto:almasharqahkhaled@gmail.com">Email</a>
-      </nav>
-    </header>
 
-    <section class="intro" aria-label="About">
-      <p>
-        I am a third-year MEng Software Engineering student at Heriot-Watt University (Predicted First-Class, graduating May 2029). Outside coursework in C99 systems, algorithms, and databases, I spend time rebuilding compilers, graphics renderers, physics solvers, and small language models from scratch in Python, Java, C, and JavaScript to see how they work underneath.
-      </p>
-      <p>
-        I am looking for a Summer 2027 software engineering internship in Scotland, London, or remotely in the UK, with full UK right to work. Before this, I worked busy customer-facing shifts at Vue Cinema and Pepe&rsquo;s Grill, mentored teenagers in weekly Scout sessions, and helped teach Arabic and English classes.
-      </p>
-    </section>
+      <div class="rail-footer">
+        <a href="https://github.com/KhaledAlm-06" target="_blank" rel="noopener noreferrer" class="icon-link" aria-label="GitHub profile">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+          </svg>
+        </a>
 
-    <section class="block" aria-labelledby="projects-heading">
-      <h2 id="projects-heading">Projects</h2>
-      <div class="project-list" id="projects-list"></div>
-    </section>
+        <a href="mailto:almasharqahkhaled@gmail.com" class="icon-link" aria-label="Email Khaled">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2" />
+            <path d="M22 7l-10 6L2 7" />
+          </svg>
+        </a>
 
-    <section class="block" aria-labelledby="experience-heading">
-      <h2 id="experience-heading">Experience &amp; Education</h2>
-      <div class="exp-list">
-        <div class="exp-item">
-          <div class="exp-row">
-            <span><span class="exp-role">MEng Software Engineering</span>, <span class="exp-org">Heriot-Watt University</span></span>
-            <span class="exp-date">2024 &ndash; 2029</span>
-          </div>
-          <p class="exp-note">Year 3, Predicted First-Class. Coursework includes C99 systems programming, data structures and algorithms, software validation, relational databases, and a group transport booking app in PHP, JavaScript, SQL, and OpenStreetMap.</p>
-        </div>
+        <a href="cv.html" class="rail-text-link">CV &#8599;</a>
+        <a href="Khaled_Almasharqah_CV.pdf?v=20261203b" download class="rail-text-link">PDF</a>
 
-        <div class="exp-item">
-          <div class="exp-row">
-            <span><span class="exp-role">Customer Assistant</span>, <span class="exp-org">Vue Cinema</span></span>
-            <span class="exp-date">Oct 2024 &ndash; Aug 2025</span>
-          </div>
-        </div>
-
-        <div class="exp-item">
-          <div class="exp-row">
-            <span><span class="exp-role">Front of House</span>, <span class="exp-org">Pepe&rsquo;s Grill</span></span>
-            <span class="exp-date">Aug &ndash; Nov 2024</span>
-          </div>
-        </div>
-
-        <div class="exp-item">
-          <div class="exp-row">
-            <span><span class="exp-role">Youth Mentor &amp; Scout Leader</span></span>
-            <span class="exp-date">2023 &ndash; 2024</span>
-          </div>
-        </div>
-
-        <div class="exp-item">
-          <div class="exp-row">
-            <span><span class="exp-role">Arabic &amp; English Teaching Assistant</span></span>
-            <span class="exp-date">2021 &ndash; 2024</span>
-          </div>
-        </div>
+        <button type="button" id="theme-toggle" class="theme-btn" aria-label="Switch to light mode">
+          <svg id="theme-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+          <span id="theme-label">Light</span>
+        </button>
       </div>
-    </section>
+    </aside>
 
-    <footer class="site-foot">
-      <p>Get in touch for Summer 2027 internships or questions about my code.</p>
-      <div class="foot-links">
-        <a href="mailto:almasharqahkhaled@gmail.com">almasharqahkhaled@gmail.com</a>
-        <a href="tel:+447878873206">+44 7878 873206</a>
-        <a href="cv.html">CV</a>
-        <a href="Khaled_Almasharqah_CV.pdf?v=20261203b" download>CV (PDF)</a>
-        <a href="https://github.com/KhaledAlm-06" target="_blank" rel="noopener noreferrer">GitHub</a>
-      </div>
-    </footer>
-  </main>
+    <main class="content">
+      <section id="about" class="section-block">
+        <h2 class="section-label">About</h2>
+        <div class="about-copy">
+          <p>
+            I am a third-year MEng Software Engineering student at <strong>Heriot-Watt University</strong> (graduating May 2029, returning to study in autumn 2027), looking for a paid <strong>Summer 2027 software engineering internship</strong> in Scotland, London, or remotely across the UK.
+          </p>
+          <p>
+            University coursework focuses on C99 systems programming, data structures and algorithms, software design and validation, and relational databases. Outside lectures, I write standalone implementations in Python, Java, and JavaScript, from a JVM bytecode emitter and GPT-2 autograd loop to browser graphics and physics engines built with zero third-party libraries.
+          </p>
+          <p>
+            Before university and between terms, customer-facing shifts at <strong>Vue Cinema</strong> and <strong>Pepe&rsquo;s Grill</strong> trained me to handle till and kiosk faults on the spot and stay calm during packed rushes, while three years of Scout mentoring and bilingual teaching sharpened how I explain ideas across teams.
+          </p>
+        </div>
 
-  <script src="app.js?v=20261203b"></script>
+        <div class="meta-strip">
+          <span>Predicted First-Class (2029)</span>
+          <span>Full UK Right to Work</span>
+          <span>English &amp; Arabic</span>
+        </div>
+      </section>
+
+      <section id="demos" class="section-block">
+        <h2 class="section-label">Live Demos</h2>
+        <div class="demos-stack">
+          <div class="demo-panel">
+            <div class="demo-head">
+              <a href="https://github.com/KhaledAlm-06/3d-raytracer-and-rasterizer-js" target="_blank" rel="noopener noreferrer" class="demo-title">
+                <span>3D Software Rasterizer</span>
+                <svg class="arrow-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <path d="M5 11L11 5M6 5h5v5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+              <div class="demo-controls">
+                <button type="button" class="ctrl-btn active" data-render="gouraud">Shaded</button>
+                <button type="button" class="ctrl-btn" data-render="wire">Wireframe</button>
+                <button type="button" class="ctrl-btn" data-render="normal">Normals</button>
+              </div>
+            </div>
+            <canvas id="canvas-3d" width="560" height="270"></canvas>
+            <div class="demo-foot">
+              <p class="demo-desc">Perspective divide, backface cross-product culling, and depth sorting on HTML5 2D Canvas without WebGL.</p>
+              <span class="demo-readout" id="hud-3d">Drag to rotate</span>
+            </div>
+          </div>
+
+          <div class="demo-panel">
+            <div class="demo-head">
+              <a href="https://github.com/KhaledAlm-06/2d-rigid-body-physics-engine-js" target="_blank" rel="noopener noreferrer" class="demo-title">
+                <span>2D Rigid-Body Physics</span>
+                <svg class="arrow-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <path d="M5 11L11 5M6 5h5v5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+              <div class="demo-controls">
+                <button type="button" class="ctrl-btn active" id="phys-gravity">Gravity: On</button>
+                <button type="button" class="ctrl-btn" id="phys-impulse">Pulse</button>
+                <button type="button" class="ctrl-btn" id="phys-reset">Reset</button>
+              </div>
+            </div>
+            <canvas id="canvas-physics" width="560" height="270"></canvas>
+            <div class="demo-foot">
+              <p class="demo-desc">Impulse collision resolution, positional overlap correction, and a 5-pass pendulum constraint at 60 Hz.</p>
+              <span class="demo-readout" id="hud-physics">Click canvas to spawn</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" class="section-block">
+        <h2 class="section-label">Public Repositories</h2>
+        <div class="card-group" id="projects-list"></div>
+      </section>
+
+      <section id="experience" class="section-block">
+        <h2 class="section-label">Experience &amp; Education</h2>
+        <div class="card-group">
+          <div class="showcase-card showcase-card--exp">
+            <div class="card-aside">2024 &ndash; 2029</div>
+            <div class="card-main">
+              <div class="card-title">MEng Software Engineering <span class="card-org">&middot; Heriot-Watt University</span></div>
+              <p class="card-desc">
+                Year 3, Predicted First-Class. Coursework covers C99 systems programming, data structures and algorithms, software validation, relational databases, and a Scrum group transport booking web app using OpenStreetMap.
+              </p>
+              <div class="tag-row">
+                <span class="tag">C99</span>
+                <span class="tag">Java</span>
+                <span class="tag">PHP</span>
+                <span class="tag">SQL</span>
+                <span class="tag">Algorithms</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="showcase-card showcase-card--exp">
+            <div class="card-aside">Oct 2024 &ndash; Aug 2025</div>
+            <div class="card-main">
+              <div class="card-title">Customer Assistant <span class="card-org">&middot; Vue Cinema</span></div>
+              <p class="card-desc">
+                Managed sold-out foyer rushes across tills, self-service kiosks, and ticket scanners, troubleshooting common kiosk and scanner faults on the spot and resolving customer booking issues directly.
+              </p>
+              <div class="tag-row">
+                <span class="tag">Hardware Triage</span>
+                <span class="tag">POS Operations</span>
+                <span class="tag">Customer Ops</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="showcase-card showcase-card--exp">
+            <div class="card-aside">Aug &ndash; Nov 2024</div>
+            <div class="card-main">
+              <div class="card-title">Front of House <span class="card-org">&middot; Pepe&rsquo;s Grill</span></div>
+              <p class="card-desc">
+                Worked busy lunch and evening counter shifts, coordinating order pacing with the kitchen and helping new staff get up to speed on the till.
+              </p>
+            </div>
+          </div>
+
+          <div class="showcase-card showcase-card--exp">
+            <div class="card-aside">2021 &ndash; 2024</div>
+            <div class="card-main">
+              <div class="card-title">Youth Mentor, Scout Leader &amp; Bilingual Teaching Assistant</div>
+              <p class="card-desc">
+                Led weekly workshops and outdoor challenges for 13&ndash;17-year-olds and supported teachers across Arabic and English classes.
+              </p>
+              <div class="tag-row">
+                <span class="tag">Leadership</span>
+                <span class="tag">EN / AR Bilingual</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cv-cta-row">
+          <a href="cv.html" class="inline-action">
+            <span>View Full CV</span>
+            <svg class="arrow-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M5 11L11 5M6 5h5v5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+          <a href="Khaled_Almasharqah_CV.pdf?v=20261203b" download class="inline-action-muted">Download CV (PDF)</a>
+        </div>
+      </section>
+
+      <footer class="content-footer">
+        <p>Open to paid Summer 2027 internships in Edinburgh, West Lothian, Glasgow, London, or UK remote.</p>
+        <div class="footer-links">
+          <a href="mailto:almasharqahkhaled@gmail.com">almasharqahkhaled@gmail.com</a>
+          <a href="tel:+447878873206">+44 7878 873206</a>
+          <a href="https://github.com/KhaledAlm-06" target="_blank" rel="noopener noreferrer">github.com/KhaledAlm-06</a>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="app.js?v=20261203c"></script>
 </body>
 </html>
