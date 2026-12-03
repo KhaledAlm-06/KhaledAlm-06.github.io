@@ -3,24 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Khaled Almasharqah - Software Engineering CV</title>
+  <title>Khaled Almasharqah - CV</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --paper: #F5F2EB;
-      --paper-alt: #EDE8DC;
-      --ink: #171614;
-      --ink-soft: #3D3A35;
-      --muted: #6E685F;
-      --rule: #D6CFC1;
-      --accent: #9E2A2B;
-      --serif: "Newsreader", Georgia, "Times New Roman", serif;
-      --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --mono: "IBM Plex Mono", Consolas, "Courier New", monospace;
-    }
-
     *, *::before, *::after {
       box-sizing: border-box;
     }
@@ -28,9 +15,9 @@
     body {
       margin: 0;
       padding: 24px 16px 48px;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: var(--sans);
+      background: #f4f4f5;
+      color: #000000;
+      font-family: "Computer Modern Serif", "Latin Modern Roman", "STIX Two Text", Georgia, serif;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -38,23 +25,21 @@
       width: 100%;
       max-width: 210mm;
       margin: 0 auto 14px;
-      padding: 10px 16px;
-      background: #FAF8F3;
-      border: 1px solid var(--rule);
-      border-radius: 3px;
+      padding: 9px 14px;
+      background: #ffffff;
+      border: 1px solid #d4d4d8;
+      border-radius: 4px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
       flex-wrap: wrap;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
     .toolbar-tag {
-      font-family: var(--mono);
-      font-size: 0.75rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--ink-soft);
+      font-size: 13px;
+      color: #52525b;
     }
 
     .toolbar-actions {
@@ -64,32 +49,29 @@
     }
 
     .tb-btn {
-      font-family: var(--sans);
+      font-family: inherit;
       font-size: 13px;
-      font-weight: 500;
-      padding: 6px 13px;
-      border-radius: 3px;
+      padding: 5px 12px;
+      border-radius: 4px;
+      border: 1px solid #d4d4d8;
+      background: #ffffff;
+      color: #18181b;
       text-decoration: none;
       cursor: pointer;
-      border: 1px solid var(--ink);
-      background: transparent;
-      color: var(--ink);
     }
 
     .tb-btn:hover {
-      background: var(--paper-alt);
+      border-color: #18181b;
     }
 
     .tb-btn-primary {
-      background: var(--ink);
-      color: var(--paper);
-      border-color: var(--ink);
+      background: #18181b;
+      color: #ffffff;
+      border-color: #18181b;
     }
 
     .tb-btn-primary:hover {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #FAF8F3;
+      background: #000000;
     }
 
     .cv-sheet {
@@ -97,68 +79,44 @@
       margin: 0 auto;
       padding: 13mm 15mm;
       background: #ffffff;
-      color: #171614;
-      border: 1px solid var(--rule);
-      font-family: var(--sans);
-      font-size: 9.8pt;
-      line-height: 1.44;
-      box-shadow: 0 12px 34px rgba(23, 22, 20, 0.08);
+      color: #000000;
+      font-size: 10pt;
+      line-height: 1.36;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
     }
 
     .cv-sheet a {
-      color: #171614;
+      color: #000000;
       text-decoration: none;
     }
 
     .cv-sheet a:hover {
-      color: var(--accent);
       text-decoration: underline;
     }
 
     .cv-header {
-      padding-bottom: 9px;
-      margin-bottom: 11px;
-      border-bottom: 2px solid #171614;
-    }
-
-    .cv-header-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 8px 18px;
+      text-align: center;
+      margin-bottom: 10px;
     }
 
     .cv-header h1 {
-      margin: 0;
-      font-family: var(--serif);
-      font-size: 22pt;
-      font-weight: 500;
-      letter-spacing: -0.02em;
+      margin: 0 0 3px;
+      font-size: 20pt;
+      font-weight: 700;
+      letter-spacing: 0.01em;
       line-height: 1.1;
-      color: #171614;
     }
 
-    .cv-subtitle {
-      margin: 3px 0 5px;
-      font-size: 10.2pt;
-      font-weight: 500;
-      color: #3D3A35;
-    }
-
-    .cv-contact-line {
-      font-family: var(--mono);
-      font-size: 8.6pt;
-      color: #3D3A35;
+    .cv-contact {
+      font-size: 9.6pt;
     }
 
     .cv-sep {
       margin: 0 7px;
-      color: var(--accent);
     }
 
     .cv-section {
-      margin-bottom: 9.5px;
+      margin-bottom: 8.5px;
     }
 
     .cv-section:last-child {
@@ -166,19 +124,13 @@
     }
 
     .cv-section h2 {
-      margin: 0 0 4.5px;
-      padding-bottom: 2px;
-      font-family: var(--serif);
-      font-size: 11.2pt;
-      font-weight: 600;
-      letter-spacing: 0.01em;
-      color: #171614;
-      border-bottom: 1px solid var(--rule);
-    }
-
-    .cv-profile {
-      margin: 0;
-      color: #3D3A35;
+      margin: 0 0 4px;
+      padding-bottom: 1.5px;
+      font-size: 10.8pt;
+      font-weight: 700;
+      font-variant: small-caps;
+      letter-spacing: 0.04em;
+      border-bottom: 0.75pt solid #000000;
     }
 
     .cv-entry {
@@ -198,33 +150,25 @@
       gap: 12px;
     }
 
-    .cv-role {
-      font-weight: 600;
-      color: #171614;
-    }
-
-    .cv-org {
-      color: #3D3A35;
-      font-weight: 400;
+    .cv-subrow {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      font-style: italic;
+      font-size: 9.6pt;
     }
 
     .cv-date {
-      font-family: var(--mono);
-      font-size: 8.4pt;
-      color: #6E685F;
+      font-size: 9.4pt;
       white-space: nowrap;
       flex-shrink: 0;
-    }
-
-    .cv-note {
-      margin: 1.5px 0 0;
-      color: #3D3A35;
     }
 
     .cv-bullets {
       margin: 2px 0 0;
       padding-left: 16px;
-      color: #3D3A35;
+      list-style-type: disc;
     }
 
     .cv-bullets li {
@@ -234,13 +178,12 @@
     .cv-lines {
       display: flex;
       flex-direction: column;
-      gap: 2.5px;
-      color: #3D3A35;
+      gap: 2px;
     }
 
-    .cv-lines strong {
-      color: #171614;
-      font-weight: 600;
+    code {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 9pt;
     }
 
     @media screen and (max-width: 780px) {
@@ -249,7 +192,8 @@
         padding: 20px 18px;
       }
 
-      .cv-row {
+      .cv-row,
+      .cv-subrow {
         flex-direction: column;
         gap: 1px;
       }
@@ -258,7 +202,7 @@
     @media print {
       @page {
         size: A4 portrait;
-        margin: 10mm 13mm;
+        margin: 11mm 14mm;
       }
 
       body {
@@ -277,13 +221,13 @@
         width: 100%;
         margin: 0;
         padding: 0;
-        border: none;
         box-shadow: none;
-        font-size: 9.3pt;
-        line-height: 1.36;
+        font-size: 9.6pt;
+        line-height: 1.32;
       }
 
-      .cv-row {
+      .cv-row,
+      .cv-subrow {
         flex-direction: row !important;
         justify-content: space-between;
       }
@@ -292,49 +236,47 @@
 </head>
 <body>
   <div class="toolbar no-print">
-    <span class="toolbar-tag">Khaled Almasharqah &middot; Curriculum Vitae</span>
+    <span class="toolbar-tag">Khaled Almasharqah &middot; CV</span>
     <div class="toolbar-actions">
-      <a class="tb-btn" href="index.html">Back to Portfolio</a>
-      <a class="tb-btn" href="Khaled_Almasharqah_CV.pdf?v=20261203" download>Download PDF</a>
+      <a class="tb-btn" href="index.html">Back to site</a>
+      <a class="tb-btn" href="Khaled_Almasharqah_CV.pdf?v=20261203b" download>Download PDF</a>
       <button type="button" class="tb-btn tb-btn-primary" onclick="window.print()">Print / Save PDF</button>
     </div>
   </div>
 
   <main class="cv-sheet">
     <header class="cv-header">
-      <div class="cv-header-top">
-        <h1>Khaled Almasharqah</h1>
-        <div class="cv-contact-line">
-          <span>+44 7878 873206</span><span class="cv-sep">&middot;</span>
-          <a href="mailto:almasharqahkhaled@gmail.com">almasharqahkhaled@gmail.com</a><span class="cv-sep">&middot;</span>
-          <a href="https://khaledalm-06.github.io/" target="_blank" rel="noopener noreferrer">khaledalm-06.github.io</a>
-        </div>
+      <h1>Khaled Almasharqah</h1>
+      <div class="cv-contact">
+        <span>+44 7878 873206</span><span class="cv-sep">|</span>
+        <a href="mailto:almasharqahkhaled@gmail.com">almasharqahkhaled@gmail.com</a><span class="cv-sep">|</span>
+        <a href="https://khaledalm-06.github.io/" target="_blank" rel="noopener noreferrer">khaledalm-06.github.io</a>
       </div>
-      <p class="cv-subtitle">MEng Software Engineering (3rd Year, Predicted First-Class) &middot; Heriot-Watt University &middot; Full UK Right to Work</p>
     </header>
-
-    <section class="cv-section">
-      <h2>Profile</h2>
-      <p class="cv-profile">
-        Third-year Software Engineering student at Heriot-Watt University (graduating May 2029, returning to study in autumn 2027). I enjoy learning how systems work underneath high-level abstractions, whether writing a Java bytecode compiler, implementing a 2D physics solver in JavaScript, or troubleshooting hardware and customer issues during busy cinema shifts. Bilingual in English and Arabic, seeking a paid Summer 2027 software engineering internship.
-      </p>
-    </section>
 
     <section class="cv-section">
       <h2>Education</h2>
       <div class="cv-entry">
         <div class="cv-row">
-          <span><span class="cv-role">Heriot-Watt University</span> <span class="cv-org">(MEng Software Engineering, 3rd Year, Predicted First-Class)</span></span>
+          <strong>Heriot-Watt University</strong>
           <span class="cv-date">2024 &ndash; 2029</span>
         </div>
-        <p class="cv-note">Modules: C99 Systems Programming, Data Structures &amp; Algorithms, Software Design &amp; Validation, Relational Databases.</p>
+        <div class="cv-subrow">
+          <span>MEng Software Engineering (Year 3, Predicted First-Class)</span>
+          <span>Full UK Right to Work &middot; Returning autumn 2027</span>
+        </div>
+        <ul class="cv-bullets">
+          <li>Core coursework: C99 Systems Programming, Data Structures &amp; Algorithms, Software Design &amp; Validation, Relational Databases.</li>
+        </ul>
       </div>
       <div class="cv-entry">
         <div class="cv-row">
-          <span><span class="cv-role">Highers &amp; Advanced Highers</span></span>
+          <strong>Highers &amp; Advanced Highers</strong>
           <span class="cv-date">2022 &ndash; 2024</span>
         </div>
-        <p class="cv-note">Advanced Higher Computing, Higher Mathematics, Higher English, Higher Equivalent Arabic.</p>
+        <ul class="cv-bullets">
+          <li>Advanced Higher Computing, Higher Mathematics, Higher English, Higher Equivalent Arabic.</li>
+        </ul>
       </div>
     </section>
 
@@ -342,61 +284,67 @@
       <h2>Technical Skills</h2>
       <div class="cv-lines">
         <div><strong>Languages:</strong> Python, Java, C (C99), JavaScript, SQL, PHP, HTML/CSS</div>
-        <div><strong>Tools &amp; Fundamentals:</strong> Git, Linux, OOP, Data Structures &amp; Algorithms, Relational Databases, Unit Testing</div>
-        <div><strong>Spoken Languages:</strong> English (Fluent) &middot; Arabic (Fluent)</div>
+        <div><strong>Tools &amp; Coursework:</strong> Git, Linux, OOP, Data Structures &amp; Algorithms, Relational Databases, Scrum, Unit Testing</div>
+        <div><strong>Spoken Languages:</strong> English (Fluent), Arabic (Fluent)</div>
       </div>
     </section>
 
     <section class="cv-section">
-      <h2>Selected Projects</h2>
+      <h2>Projects</h2>
       <div class="cv-entry">
         <div class="cv-row">
-          <span><span class="cv-role">Transport &amp; Route-Booking Web App (3rd Year Group Project)</span> <span class="cv-org">&middot; PHP, JavaScript, SQL, OpenStreetMap</span></span>
+          <span><strong>Transport &amp; Route-Booking Web App</strong> | <em>PHP, JavaScript, SQL, OpenStreetMap</em></span>
+          <span class="cv-date">3rd Year Group Project</span>
         </div>
         <ul class="cv-bullets">
-          <li>Built a route-planning and ticket-booking site inside a university Scrum team backed by OpenStreetMap and a relational database.</li>
-          <li>Implemented backend fare logic, map routing integration, and weekly end-to-end tests across booking flows.</li>
+          <li>Worked in a university Scrum team to build a route-planning and ticket-booking site using OpenStreetMap and a relational database.</li>
+          <li>Implemented backend fare calculation, map routing integration, and weekly end-to-end tests across booking flows.</li>
         </ul>
       </div>
+
       <div class="cv-entry">
         <div class="cv-row">
-          <span><span class="cv-role">3D Software Rasterizer &amp; 2D Physics Engine</span> <span class="cv-org">&middot; JavaScript, HTML5 Canvas</span></span>
+          <span><strong>3D Software Rasterizer &amp; 2D Physics Engine</strong> | <em>JavaScript, HTML5 Canvas</em></span>
         </div>
         <ul class="cv-bullets">
-          <li>Implemented perspective projection, backface culling, depth sorting, and impulse-based rigid-body collision from scratch without WebGL or external libraries.</li>
-          <li>Published standalone unit-tested interactive demos live on my personal portfolio site.</li>
+          <li>Built a 3D software renderer (projection matrices, backface culling, depth sorting) and 2D impulse rigid-body solver without WebGL or external libraries.</li>
+          <li>Published standalone unit-tested interactive demos live on my personal site.</li>
         </ul>
       </div>
+
       <div class="cv-entry">
         <div class="cv-row">
-          <span><span class="cv-role">Language Models &amp; JVM Bytecode Compiler</span> <span class="cv-org">&middot; Python, Java</span></span>
+          <span><strong>Language Models &amp; JVM Bytecode Compiler</strong> | <em>Python, Java</em></span>
         </div>
         <ul class="cv-bullets">
-          <li>Built a GPT-2 style transformer with custom BPE tokeniser and autograd engine, plus a GRPO reasoning prototype in Python.</li>
-          <li>Wrote a Java compiler that parses a typed subset of custom source code and emits valid JVM <code>.class</code> bytecode directly.</li>
+          <li>Implemented a GPT-2 style transformer with a custom BPE tokeniser and reverse-mode autograd engine, plus a GRPO reasoning prototype in Python.</li>
+          <li>Built a Java compiler that parses a typed subset of source code and emits valid, runnable JVM <code>.class</code> bytecode directly.</li>
         </ul>
       </div>
     </section>
 
     <section class="cv-section">
-      <h2>Work Experience</h2>
+      <h2>Experience</h2>
       <div class="cv-entry">
         <div class="cv-row">
-          <span><span class="cv-role">Customer Assistant</span> <span class="cv-org">&middot; Vue Cinema</span></span>
+          <span><strong>Vue Cinema</strong> &ndash; Customer Assistant</span>
           <span class="cv-date">Oct 2024 &ndash; Aug 2025</span>
         </div>
         <ul class="cv-bullets">
-          <li>Kept foyer queues moving during sold-out screenings and school holidays across tills, kiosks, and ticket scanners.</li>
-          <li>Diagnosed and cleared common ticket kiosk and scanner faults on the spot while resolving customer booking issues calmly.</li>
+          <li>Kept foyer queues moving during sold-out screenings and school holidays across tills, self-service kiosks, and ticket scanners.</li>
+          <li>Diagnosed and cleared common kiosk and scanner hardware faults on the spot during busy shifts.</li>
+          <li>Resolved customer booking and seating issues calmly and directly without escalating.</li>
         </ul>
       </div>
+
       <div class="cv-entry">
         <div class="cv-row">
-          <span><span class="cv-role">Front of House</span> <span class="cv-org">&middot; Pepe&rsquo;s Grill</span></span>
+          <span><strong>Pepe&rsquo;s Grill</strong> &ndash; Front of House</span>
           <span class="cv-date">Aug 2024 &ndash; Nov 2024</span>
         </div>
         <ul class="cv-bullets">
-          <li>Worked busy lunch and evening counter shifts, coordinating order flow with the kitchen and training new staff on the till.</li>
+          <li>Worked busy lunch and evening counter shifts, coordinating order flow with the kitchen team.</li>
+          <li>Helped train new starters on till operation and pitched in across stations during peak rushes.</li>
         </ul>
       </div>
     </section>
@@ -405,23 +353,25 @@
       <h2>Volunteering &amp; Qualifications</h2>
       <div class="cv-entry">
         <div class="cv-row">
-          <span><span class="cv-role">Youth Mentor &amp; Scout Leader</span></span>
+          <strong>Youth Mentor &amp; Scout Leader</strong>
           <span class="cv-date">Aug 2023 &ndash; May 2024</span>
         </div>
         <ul class="cv-bullets">
-          <li>Ran weekly workshops and outdoor team challenges for 13&ndash;17-year-olds, helping quieter members take part and build confidence.</li>
+          <li>Ran weekly workshops and outdoor team challenges for 13&ndash;17-year-olds, helping quieter members participate and build confidence.</li>
         </ul>
       </div>
+
       <div class="cv-entry">
         <div class="cv-row">
-          <span><span class="cv-role">Arabic &amp; English Teaching Assistant</span></span>
+          <strong>Arabic &amp; English Teaching Assistant</strong>
           <span class="cv-date">Sep 2021 &ndash; Jul 2024</span>
         </div>
         <ul class="cv-bullets">
           <li>Supported teachers in bilingual Arabic and English lessons and helped track student progress across the term.</li>
         </ul>
       </div>
-      <div class="cv-lines" style="margin-top: 5px;">
+
+      <div class="cv-lines" style="margin-top: 4px;">
         <div><strong>Qualifications:</strong> 3rd Year Software Engineering (First-Class track) &middot; Advanced Higher Computing &middot; First Aid Certified</div>
       </div>
     </section>

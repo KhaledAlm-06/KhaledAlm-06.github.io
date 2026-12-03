@@ -33,23 +33,56 @@ const LAB_PROJECTS = [
 ];
 
 const REPO_NOTES = {
-  4: "4x4 matrix math, backface culling, depth sorting, and unit tests without WebGL.",
-  6: "Byte-pair encoding tokenizer, reverse-mode autograd, causal self-attention, and CLI sampling.",
-  7: "Group Relative Policy Optimization (GRPO) reasoning loop and distillation prototype in Python.",
-  60: "Minimal Fiber reconciliation loop, task scheduling, and hook state array in plain JavaScript.",
-  93: "Impulse collision solver, separating axis geometry, and iterative constraint relaxation.",
-  98: "Lexer, parser, AST, and JVM classfile bytecode generator emitting runnable .class files."
+  4: "Perspective projection, backface culling, depth sorting, and rotation matrices on a 2D canvas without WebGL.",
+  6: "GPT-2 style transformer with byte-pair encoding, reverse-mode autograd, and CLI sampling tests.",
+  7: "Group Relative Policy Optimization (GRPO) reasoning loop and distillation prototype.",
+  60: "Minimal Fiber reconciliation loop, task scheduling, and hook state management.",
+  93: "Impulse collision solver, separating axis geometry, and iterative pendulum distance constraints.",
+  98: "Lexer, parser, AST, and JVM classfile bytecode emitter producing runnable .class binaries."
 };
 
 /* ============================================================================
- * 2. DEMO 01: 3D SOFTWARE RASTERIZER (HTML5 2D Canvas)
+ * 2. INLINE DEMO 1: 3D SOFTWARE RASTERIZER
  * ============================================================================ */
-function init3DRasterizer() {
-  const canvas = document.getElementById("canvas-3d");
-  const hud = document.getElementById("hud-3d");
-  if (!canvas) return;
-  const ctx = canvas.getContext("2d");
+function create3DRasterizer(drawer) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 560;
+  canvas.height = 260;
 
+  const bar = document.createElement("div");
+  bar.className = "demo-bar";
+
+  const hint = document.createElement("span");
+  hint.className = "demo-hint";
+  hint.textContent = "Drag to rotate";
+
+  const controls = document.createElement("div");
+  controls.className = "demo-controls";
+
+  let mode = "gouraud";
+  const modeButtons = [
+    ["gouraud", "Shaded"],
+    ["wire", "Wireframe"],
+    ["normal", "Normals"]
+  ].map(([key, label]) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "ctrl-btn" + (key === mode ? " active" : "");
+    btn.textContent = label;
+    btn.addEventListener("click", () => {
+      mode = key;
+      modeButtons.forEach((b) => b.classList.toggle("active", b === btn));
+    });
+    controls.appendChild(btn);
+    return btn;
+  });
+
+  bar.appendChild(hint);
+  bar.appendChild(controls);
+  drawer.appendChild(canvas);
+  drawer.appendChild(bar);
+
+  const ctx = canvas.getContext("2d");
   const phi = (1 + Math.sqrt(5)) / 2;
   const rawVerts = [
     [-1, phi, 0], [1, phi, 0], [-1, -phi, 0], [1, -phi, 0],
@@ -67,12 +100,12 @@ function init3DRasterizer() {
     [4, 9, 5], [2, 4, 11], [6, 2, 10], [8, 6, 7], [9, 8, 1]
   ];
 
-  let renderMode = "gouraud";
   let yaw = 0.5;
   let pitch = 0.35;
   let dragging = false;
   let lx = 0;
   let ly = 0;
+  let rafId = null;
 
   canvas.addEventListener("pointerdown", (e) => {
     dragging = true;
@@ -88,19 +121,11 @@ function init3DRasterizer() {
     ly = e.clientY;
   });
 
-  document.querySelectorAll("[data-render]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      renderMode = btn.getAttribute("data-render") || "gouraud";
-      document.querySelectorAll("[data-render]").forEach((b) => b.classList.toggle("active", b === btn));
-    });
-  });
-
   function frame() {
     if (!dragging) yaw += 0.007;
     const w = canvas.width;
     const hPx = canvas.height;
-
-    ctx.fillStyle = "#1B1A18";
+    ctx.fillStyle = "#171717";
     ctx.fillRect(0, 0, w, hPx);
 
     const cy = Math.cos(yaw);
@@ -113,7 +138,7 @@ function init3DRasterizer() {
       const z1 = x * sy + z * cy;
       const y2 = y * cp - z1 * sp;
       const z2 = y * sp + z1 * cp + 3.1;
-      const f = 275 / z2;
+      const f = 225 / z2;
       return { x: x1, y: y2, z: z2, sx: w / 2 + x1 * f, sy: hPx / 2 + y2 * f };
     });
 
@@ -133,7 +158,7 @@ function init3DRasterizer() {
       const cz = (a.z + b.z + c.z) / 3;
       if (nx * cx + ny * cyAvg + nz * cz >= 0) continue;
 
-      const ndotl = Math.max(0.12, (nx / nl) * -0.45 + (ny / nl) * -0.5 + (nz / nl) * -0.74);
+      const ndotl = Math.max(0.14, (nx / nl) * -0.45 + (ny / nl) * -0.5 + (nz / nl) * -0.74);
       tris.push({ a, b, c, cz, ndotl, nx: nx / nl, ny: ny / nl, nz: nz / nl });
     }
 
@@ -145,61 +170,98 @@ function init3DRasterizer() {
       ctx.lineTo(t.c.sx, t.c.sy);
       ctx.closePath();
 
-      if (renderMode === "wire") {
-        ctx.strokeStyle = "#E6DFD1";
-        ctx.lineWidth = 1.25;
+      if (mode === "wire") {
+        ctx.strokeStyle = "#e5e5e5";
+        ctx.lineWidth = 1.15;
         ctx.stroke();
-      } else if (renderMode === "normal") {
-        const r = Math.round((t.nx * 0.5 + 0.5) * 215);
-        const g = Math.round((t.ny * 0.5 + 0.5) * 195);
-        const b = Math.round((-t.nz * 0.5 + 0.5) * 185);
+      } else if (mode === "normal") {
+        const r = Math.round((t.nx * 0.5 + 0.5) * 220);
+        const g = Math.round((t.ny * 0.5 + 0.5) * 220);
+        const b = Math.round((-t.nz * 0.5 + 0.5) * 220);
         ctx.fillStyle = `rgb(${r},${g},${b})`;
         ctx.fill();
       } else {
-        const r = Math.round(58 + t.ndotl * 155);
-        const g = Math.round(28 + t.ndotl * 42);
-        const b = Math.round(26 + t.ndotl * 34);
-        ctx.fillStyle = `rgb(${r},${g},${b})`;
+        const shade = Math.round(52 + t.ndotl * 175);
+        ctx.fillStyle = `rgb(${shade},${shade},${shade})`;
         ctx.fill();
-        ctx.strokeStyle = "rgba(245, 242, 235, 0.22)";
-        ctx.lineWidth = 0.85;
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.16)";
+        ctx.lineWidth = 0.8;
         ctx.stroke();
       }
     }
 
-    if (hud) {
-      const label = renderMode === "gouraud" ? "Shaded" : renderMode === "wire" ? "Wireframe" : "Normals";
-      hud.textContent = `Drag to rotate · ${label} · ${tris.length} visible faces`;
-    }
-    requestAnimationFrame(frame);
+    hint.textContent = `Drag to rotate · ${tris.length} visible faces`;
+    rafId = requestAnimationFrame(frame);
   }
-  requestAnimationFrame(frame);
+
+  return {
+    start() {
+      if (rafId === null) rafId = requestAnimationFrame(frame);
+    },
+    stop() {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    }
+  };
 }
 
 /* ============================================================================
- * 3. DEMO 02: 2D RIGID-BODY PHYSICS ENGINE
+ * 3. INLINE DEMO 2: 2D RIGID-BODY PHYSICS ENGINE
  * ============================================================================ */
-function init2DPhysics() {
-  const canvas = document.getElementById("canvas-physics");
-  const hud = document.getElementById("hud-physics");
-  const gravBtn = document.getElementById("phys-gravity");
-  const pulseBtn = document.getElementById("phys-impulse");
-  const resetBtn = document.getElementById("phys-reset");
-  if (!canvas) return;
-  const ctx = canvas.getContext("2d");
+function create2DPhysics(drawer) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 560;
+  canvas.height = 260;
+
+  const bar = document.createElement("div");
+  bar.className = "demo-bar";
+
+  const hint = document.createElement("span");
+  hint.className = "demo-hint";
+  hint.textContent = "Click canvas to add a body";
+
+  const controls = document.createElement("div");
+  controls.className = "demo-controls";
 
   let gravityOn = true;
+  const gravBtn = document.createElement("button");
+  gravBtn.type = "button";
+  gravBtn.className = "ctrl-btn active";
+  gravBtn.textContent = "Gravity: On";
+
+  const pulseBtn = document.createElement("button");
+  pulseBtn.type = "button";
+  pulseBtn.className = "ctrl-btn";
+  pulseBtn.textContent = "Pulse";
+
+  const resetBtn = document.createElement("button");
+  resetBtn.type = "button";
+  resetBtn.className = "ctrl-btn";
+  resetBtn.textContent = "Reset";
+
+  controls.appendChild(gravBtn);
+  controls.appendChild(pulseBtn);
+  controls.appendChild(resetBtn);
+  bar.appendChild(hint);
+  bar.appendChild(controls);
+  drawer.appendChild(canvas);
+  drawer.appendChild(bar);
+
+  const ctx = canvas.getContext("2d");
   let bodies = [];
-  let pendBob = { x: 375, y: 120, vx: 65, vy: 0, r: 15 };
-  const anchor = { x: 280, y: 26, len: 122 };
+  let pendBob = { x: 370, y: 100, vx: 65, vy: 0, r: 14 };
+  const anchor = { x: 280, y: 22, len: 104 };
+  let rafId = null;
 
   const seed = () => {
     bodies = [
-      { x: 145, y: 88, vx: 95, vy: 15, r: 17, color: "#9E2A2B" },
-      { x: 345, y: 72, vx: -85, vy: 20, r: 21, color: "#E6DFD1" },
-      { x: 235, y: 195, vx: 55, vy: -70, r: 14, color: "#A99F8D" }
+      { x: 145, y: 74, vx: 95, vy: 15, r: 15, color: "#f5f5f5" },
+      { x: 345, y: 60, vx: -85, vy: 20, r: 19, color: "#a3a3a3" },
+      { x: 235, y: 165, vx: 55, vy: -70, r: 13, color: "#737373" }
     ];
-    pendBob = { x: 392, y: 84, vx: 0, vy: 0, r: 15 };
+    pendBob = { x: 382, y: 76, vx: 0, vy: 0, r: 14 };
   };
   seed();
 
@@ -213,36 +275,30 @@ function init2DPhysics() {
       y,
       vx: (Math.random() - 0.5) * 210,
       vy: -85,
-      r: 11 + Math.random() * 9,
-      color: Math.random() > 0.45 ? "#9E2A2B" : "#E6DFD1"
+      r: 10 + Math.random() * 8,
+      color: Math.random() > 0.45 ? "#e5e5e5" : "#a3a3a3"
     });
   });
 
-  if (gravBtn) {
-    gravBtn.addEventListener("click", () => {
-      gravityOn = !gravityOn;
-      gravBtn.textContent = gravityOn ? "Gravity: On" : "Gravity: Off";
-      gravBtn.classList.toggle("active", gravityOn);
+  gravBtn.addEventListener("click", () => {
+    gravityOn = !gravityOn;
+    gravBtn.textContent = gravityOn ? "Gravity: On" : "Gravity: Off";
+    gravBtn.classList.toggle("active", gravityOn);
+  });
+
+  pulseBtn.addEventListener("click", () => {
+    bodies.forEach((b) => {
+      b.vx += (Math.random() - 0.5) * 260;
+      b.vy -= 180;
     });
-  }
+    pendBob.vx += 165;
+  });
 
-  if (pulseBtn) {
-    pulseBtn.addEventListener("click", () => {
-      bodies.forEach((b) => {
-        b.vx += (Math.random() - 0.5) * 270;
-        b.vy -= 190;
-      });
-      pendBob.vx += 170;
-    });
-  }
+  resetBtn.addEventListener("click", seed);
 
-  if (resetBtn) {
-    resetBtn.addEventListener("click", seed);
-  }
-
-  function stepPhysics() {
+  function step() {
     const dt = 1 / 60;
-    const g = gravityOn ? 440 : 0;
+    const g = gravityOn ? 430 : 0;
     const w = canvas.width;
     const hPx = canvas.height;
     const all = [...bodies, pendBob];
@@ -303,23 +359,23 @@ function init2DPhysics() {
       if (b.y + b.r > hPx) { b.y = hPx - b.r; b.vy *= -0.86; }
     }
 
-    ctx.fillStyle = "#1B1A18";
+    ctx.fillStyle = "#171717";
     ctx.fillRect(0, 0, w, hPx);
 
-    ctx.strokeStyle = "rgba(230, 223, 209, 0.45)";
-    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.35)";
+    ctx.lineWidth = 1.25;
     ctx.beginPath();
     ctx.moveTo(anchor.x, anchor.y);
     ctx.lineTo(pendBob.x, pendBob.y);
     ctx.stroke();
 
-    ctx.fillStyle = "#A99F8D";
+    ctx.fillStyle = "#a3a3a3";
     ctx.beginPath();
-    ctx.arc(anchor.x, anchor.y, 4, 0, Math.PI * 2);
+    ctx.arc(anchor.x, anchor.y, 3.5, 0, Math.PI * 2);
     ctx.fill();
 
     for (const b of all) {
-      ctx.fillStyle = b === pendBob ? "#C44536" : b.color;
+      ctx.fillStyle = b === pendBob ? "#ffffff" : b.color;
       ctx.beginPath();
       ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
       ctx.fill();
@@ -328,248 +384,109 @@ function init2DPhysics() {
       ctx.stroke();
     }
 
-    if (hud) {
-      hud.textContent = `Click canvas to spawn · ${all.length} active bodies`;
-    }
-    requestAnimationFrame(stepPhysics);
+    hint.textContent = `Click canvas to add a body · ${all.length} active`;
+    rafId = requestAnimationFrame(step);
   }
-  requestAnimationFrame(stepPhysics);
+
+  return {
+    start() {
+      if (rafId === null) rafId = requestAnimationFrame(step);
+    },
+    stop() {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    }
+  };
 }
 
 /* ============================================================================
- * 4. WALKTHROUGH 03: HONEST ATTENTION & JVM BYTECODE TRACE
+ * 4. PROJECT LIST & BOOTSTRAP
  * ============================================================================ */
-function initWalkthroughWidget() {
-  const box = document.getElementById("walkthrough-box");
-  if (!box) return;
+function initProjects() {
+  const listEl = document.getElementById("projects-list");
+  if (!listEl) return;
 
-  const tokens = ["the", "cat", "sat", "on", "mat"];
-  const weights = [
-    [1.0, 0, 0, 0, 0],
-    [0.34, 0.66, 0, 0, 0],
-    [0.14, 0.52, 0.34, 0, 0],
-    [0.09, 0.18, 0.44, 0.29, 0],
-    [0.08, 0.22, 0.19, 0.35, 0.16]
-  ];
+  const released = LAB_PROJECTS.filter((p) => p.released).sort((a, b) => a.id - b.id);
+  const demoIdParam = new URLSearchParams(window.location.search).get("demo");
+  const demoFactories = {
+    4: create3DRasterizer,
+    93: create2DPhysics
+  };
 
-  const jvmSteps = [
-    { op: "00: iload_0", stack: "[n=6] · push argument" },
-    { op: "01: iconst_1 ; if_icmple", stack: "6 > 1 · fall through" },
-    { op: "08: iload_0 ; iconst_1 ; isub", stack: "[6, 5]" },
-    { op: "12: invokestatic fact(I)I", stack: "[6, 120]" },
-    { op: "15: imul ; ireturn", stack: "return 720" }
-  ];
+  released.forEach((p) => {
+    const item = document.createElement("div");
+    item.className = "project-item";
 
-  let activeTab = "attention";
-  let selectedToken = 2;
-  let jvmStep = 0;
+    const head = document.createElement("div");
+    head.className = "project-head";
 
-  const repoLink = document.getElementById("engine3-repo-link");
-  const noteEl = document.getElementById("walkthrough-note");
-  const modeLabel = document.getElementById("walkthrough-mode-label");
+    const left = document.createElement("div");
+    left.className = "project-left";
 
-  const render = () => {
-    if (repoLink) {
-      if (activeTab === "attention") {
-        repoLink.href = "https://github.com/KhaledAlm-06/gpt-llm-from-scratch-python";
-        repoLink.textContent = "Inspect gpt-llm-from-scratch-python \u2197";
-      } else {
-        repoLink.href = "https://github.com/KhaledAlm-06/enkel-jvm-bytecode-compiler-java";
-        repoLink.textContent = "Inspect enkel-jvm-bytecode-compiler-java \u2197";
+    const link = document.createElement("a");
+    link.className = "project-title";
+    link.href = p.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = p.title;
+    left.appendChild(link);
+
+    let drawer = null;
+    let demoCtrl = null;
+    let toggleBtn = null;
+
+    if (demoFactories[p.id]) {
+      toggleBtn = document.createElement("button");
+      toggleBtn.type = "button";
+      toggleBtn.className = "demo-toggle";
+      toggleBtn.setAttribute("aria-expanded", "false");
+      toggleBtn.textContent = "Try demo";
+      left.appendChild(toggleBtn);
+
+      drawer = document.createElement("div");
+      drawer.className = "demo-drawer";
+      drawer.hidden = true;
+      demoCtrl = demoFactories[p.id](drawer);
+
+      const setOpen = (open) => {
+        drawer.hidden = !open;
+        toggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        toggleBtn.textContent = open ? "Hide demo" : "Try demo";
+        if (open) demoCtrl.start();
+        else demoCtrl.stop();
+      };
+
+      toggleBtn.addEventListener("click", () => {
+        setOpen(drawer.hidden);
+      });
+
+      if (demoIdParam === String(p.id)) {
+        setOpen(true);
       }
     }
 
-    if (noteEl) {
-      noteEl.textContent = activeTab === "attention"
-        ? "Showing an illustrative causal-mask attention example (future tokens strictly masked to 0)."
-        : "Showing the compiled JVM operand stack trace emitted for fact(6) = 720.";
-    }
+    const lang = document.createElement("span");
+    lang.className = "project-lang";
+    lang.textContent = p.lang;
 
-    if (modeLabel) {
-      modeLabel.textContent = activeTab === "attention"
-        ? "Illustrative causal self-attention weights"
-        : "Compiled JVM 0xCAFEBABE trace";
-    }
+    head.appendChild(left);
+    head.appendChild(lang);
+    item.appendChild(head);
 
-    box.innerHTML = "";
-    if (activeTab === "attention") {
-      const cap = document.createElement("p");
-      cap.className = "walkthrough-caption";
-      cap.textContent = "Select a query token to inspect earlier visible context:";
-      box.appendChild(cap);
+    const desc = document.createElement("p");
+    desc.className = "project-desc";
+    desc.textContent = REPO_NOTES[p.id] || "Standalone implementation written from scratch.";
+    item.appendChild(desc);
 
-      const tokRow = document.createElement("div");
-      tokRow.className = "token-row";
-      tokens.forEach((tok, idx) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "tok-btn" + (idx === selectedToken ? " active" : "");
-        b.textContent = tok;
-        b.addEventListener("click", () => {
-          selectedToken = idx;
-          render();
-        });
-        tokRow.appendChild(b);
-      });
-      box.appendChild(tokRow);
-
-      const bars = document.createElement("div");
-      bars.className = "attn-bars";
-      const rowW = weights[selectedToken];
-      tokens.forEach((tok, idx) => {
-        const pct = Math.round(rowW[idx] * 100);
-        const r = document.createElement("div");
-        r.className = "attn-row";
-        r.innerHTML = `<span>${tok}</span><div class="attn-track"><div class="attn-fill" style="width:${pct}%"></div></div><span>${idx > selectedToken ? "MASK" : pct + "%"}</span>`;
-        bars.appendChild(r);
-      });
-      box.appendChild(bars);
-    } else {
-      const cap = document.createElement("p");
-      cap.className = "walkthrough-caption";
-      cap.textContent = "Click any emitted bytecode instruction to step the operand stack:";
-      box.appendChild(cap);
-
-      const list = document.createElement("div");
-      list.className = "jvm-list";
-      jvmSteps.forEach((st, idx) => {
-        const row = document.createElement("button");
-        row.type = "button";
-        row.className = "jvm-step" + (idx === jvmStep ? " active" : "");
-        row.innerHTML = `<span>${st.op}</span><span>${st.stack}</span>`;
-        row.addEventListener("click", () => {
-          jvmStep = idx;
-          render();
-        });
-        list.appendChild(row);
-      });
-      box.appendChild(list);
-    }
-  };
-
-  document.querySelectorAll("[data-inspector]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      activeTab = btn.getAttribute("data-inspector") || "attention";
-      document.querySelectorAll("[data-inspector]").forEach((b) => b.classList.toggle("active", b === btn));
-      render();
-    });
+    if (drawer) item.appendChild(drawer);
+    listEl.appendChild(item);
   });
-
-  render();
 }
 
-/* ============================================================================
- * 5. ON-PAGE PUBLIC REPOSITORY DIRECTORY
- * ============================================================================ */
-function initRepoDirectory() {
-  const filterBar = document.getElementById("repos-filter-bar");
-  const listEl = document.getElementById("repos-list");
-  const countEl = document.getElementById("live-repo-count");
-  const releasedPool = LAB_PROJECTS.filter((p) => p.released).sort((a, b) => a.id - b.id);
-
-  if (countEl) {
-    countEl.textContent = `${releasedPool.length} public repos`;
-  }
-
-  if (!listEl) return;
-  let activeLang = "All";
-
-  const draw = () => {
-    listEl.innerHTML = "";
-    const filtered = activeLang === "All"
-      ? releasedPool
-      : releasedPool.filter((p) => p.lang === activeLang);
-
-    filtered.forEach((p) => {
-      const row = document.createElement("div");
-      row.className = "repo-row";
-      const desc = REPO_NOTES[p.id] || "Standalone from-scratch implementation.";
-      row.innerHTML =
-        `<span class="repo-id">#${String(p.id).padStart(3, "0")}</span>` +
-        `<span class="repo-title">${p.title}</span>` +
-        `<span class="repo-desc">${desc}</span>` +
-        `<span class="repo-lang">${p.lang}</span>` +
-        `<span class="repo-action"><a class="text-link" href="${p.url}" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a></span>`;
-      listEl.appendChild(row);
-    });
-  };
-
-  if (filterBar) {
-    const langs = ["All", ...new Set(releasedPool.map((p) => p.lang))];
-    langs.forEach((lang) => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "ctrl-btn" + (lang === "All" ? " active" : "");
-      b.textContent = lang === "All" ? `All (${releasedPool.length})` : lang;
-      b.addEventListener("click", () => {
-        activeLang = lang;
-        filterBar.querySelectorAll(".ctrl-btn").forEach((x) => x.classList.remove("active"));
-        b.classList.add("active");
-        draw();
-      });
-      filterBar.appendChild(b);
-    });
-  }
-
-  draw();
-}
-
-/* ============================================================================
- * 6. CV MODAL & CLIPBOARD COPY
- * ============================================================================ */
-function initUI() {
-  const toast = document.getElementById("toast");
-  const showToast = (msg) => {
-    if (!toast) return;
-    toast.textContent = msg;
-    toast.hidden = false;
-    clearTimeout(showToast._t);
-    showToast._t = setTimeout(() => { toast.hidden = true; }, 2200);
-  };
-
-  document.querySelectorAll(".copy-trigger").forEach((btn) => {
-    btn.addEventListener("click", async () => {
-      const val = btn.getAttribute("data-copy");
-      if (!val) return;
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(val);
-        }
-      } catch {}
-      showToast(`Copied ${val}`);
-    });
-  });
-
-  const cvModal = document.getElementById("cv-modal");
-  const cvClose = document.getElementById("close-cv-btn");
-  const cvPrint = document.getElementById("print-cv-btn");
-  ["open-cv-btn", "open-cv-hero", "open-cv-footer"].forEach((id) => {
-    const el = document.getElementById(id);
-    if (el && cvModal) el.addEventListener("click", () => { cvModal.hidden = false; });
-  });
-  if (cvClose && cvModal) cvClose.addEventListener("click", () => { cvModal.hidden = true; });
-  if (cvPrint) cvPrint.addEventListener("click", () => window.print());
-  if (cvModal) {
-    cvModal.addEventListener("click", (e) => {
-      if (e.target === cvModal) cvModal.hidden = true;
-    });
-    window.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !cvModal.hidden) cvModal.hidden = true;
-    });
-  }
-}
-
-/* ============================================================================
- * 7. BOOTSTRAP
- * ============================================================================ */
 if (typeof document !== "undefined") {
-  document.addEventListener("DOMContentLoaded", () => {
-    init3DRasterizer();
-    init2DPhysics();
-    initWalkthroughWidget();
-    initRepoDirectory();
-    initUI();
-  });
+  document.addEventListener("DOMContentLoaded", initProjects);
 }
 
 if (typeof module !== "undefined" && module.exports) {
